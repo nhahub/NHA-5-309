@@ -1,0 +1,12 @@
+# Airflow + Java + PySpark: the DAG calls the project's Spark scripts in-process (no docker-in-docker).
+FROM apache/airflow:2.10.5-python3.12
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps \
+    && rm -rf /var/lib/apt/lists/*
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+USER airflow
+COPY requirements.txt /tmp/requirements.txt
+# Airflow's constraint file pins its own dependency tree; the extra packages are installed on top of it.
+RUN pip install --no-cache-dir -r /tmp/requirements.txt --constraint \
+    "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt" || \
+    pip install --no-cache-dir pyspark==4.3.0 snowflake-connector-python python-dotenv pyarrow

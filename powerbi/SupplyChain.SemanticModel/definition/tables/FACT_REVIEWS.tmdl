@@ -1,0 +1,102 @@
+table FACT_REVIEWS
+	description: "one row per (review_id, order_id)"
+
+	measure 'Avg Review Score' = AVERAGE(FACT_REVIEWS[REVIEW_SCORE])
+		formatString: 0.00
+		displayFolder: Customer
+
+	measure 'Reviews' = COUNTROWS(FACT_REVIEWS)
+		formatString: #,0
+		displayFolder: Customer
+
+	measure 'Detractor % (score <= 2)' = DIVIDE(CALCULATE(COUNTROWS(FACT_REVIEWS), FACT_REVIEWS[REVIEW_SCORE] <= 2), COUNTROWS(FACT_REVIEWS))
+		formatString: 0.0%
+		displayFolder: Customer
+
+	column REVIEW_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: REVIEW_KEY
+		summarizeBy: none
+
+	column REVIEW_ID
+		dataType: string
+		sourceColumn: REVIEW_ID
+		summarizeBy: none
+
+	column ORDER_ID
+		dataType: string
+		sourceColumn: ORDER_ID
+		summarizeBy: none
+
+	column SHIPMENT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SHIPMENT_KEY
+		summarizeBy: none
+
+	column CUSTOMER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_KEY
+		summarizeBy: none
+
+	column CREATION_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CREATION_DATE_KEY
+		summarizeBy: none
+
+	column ANSWER_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ANSWER_DATE_KEY
+		summarizeBy: none
+
+	column PURCHASE_TS
+		dataType: dateTime
+		sourceColumn: PURCHASE_TS
+		summarizeBy: none
+
+	column REVIEW_SCORE
+		dataType: int64
+		sourceColumn: REVIEW_SCORE
+		summarizeBy: none
+
+	column HAS_COMMENT
+		dataType: int64
+		sourceColumn: HAS_COMMENT
+		summarizeBy: none
+
+	column COMMENT_LENGTH
+		dataType: int64
+		sourceColumn: COMMENT_LENGTH
+		summarizeBy: none
+
+	column ANSWER_HOURS
+		dataType: double
+		sourceColumn: ANSWER_HOURS
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition FACT_REVIEWS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "FACT_REVIEWS", Kind = "Table"]}[Data]
+				in
+				    Tbl

@@ -1,0 +1,57 @@
+table DIM_SELLER
+	description: "one row per seller"
+
+	column SELLER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SELLER_KEY
+		summarizeBy: none
+
+	column SELLER_ID
+		dataType: string
+		sourceColumn: SELLER_ID
+		summarizeBy: none
+
+	column ZIP_CODE_PREFIX
+		dataType: string
+		sourceColumn: ZIP_CODE_PREFIX
+		summarizeBy: none
+
+	column CITY
+		dataType: string
+		sourceColumn: CITY
+		summarizeBy: none
+
+	column STATE
+		dataType: string
+		sourceColumn: STATE
+		summarizeBy: none
+
+	column GEOGRAPHY_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: GEOGRAPHY_KEY
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition DIM_SELLER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "DIM_SELLER", Kind = "Table"]}[Data]
+				in
+				    Tbl

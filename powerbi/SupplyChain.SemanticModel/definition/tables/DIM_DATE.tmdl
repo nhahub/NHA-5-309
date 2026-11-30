@@ -1,0 +1,85 @@
+table DIM_DATE
+	dataCategory: Time
+	description: "one row per calendar day (+ unknown member)"
+
+	column DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: DATE_KEY
+		summarizeBy: none
+
+	column FULL_DATE
+		dataType: dateTime
+		sourceColumn: FULL_DATE
+		summarizeBy: none
+		isKey
+		formatString: dd/MM/yyyy
+
+	column DAY_OF_MONTH
+		dataType: int64
+		sourceColumn: DAY_OF_MONTH
+		summarizeBy: none
+
+	column MONTH_NUM
+		dataType: int64
+		sourceColumn: MONTH_NUM
+		summarizeBy: none
+
+	column MONTH_NAME
+		dataType: string
+		sourceColumn: MONTH_NAME
+		summarizeBy: none
+		sortByColumn: MONTH_NUM
+
+	column QUARTER_NUM
+		dataType: int64
+		sourceColumn: QUARTER_NUM
+		summarizeBy: none
+
+	column YEAR_NUM
+		dataType: int64
+		sourceColumn: YEAR_NUM
+		summarizeBy: none
+
+	column YEAR_MONTH
+		dataType: string
+		sourceColumn: YEAR_MONTH
+		summarizeBy: none
+
+	column WEEK_OF_YEAR
+		dataType: int64
+		sourceColumn: WEEK_OF_YEAR
+		summarizeBy: none
+
+	column DAY_OF_WEEK
+		dataType: int64
+		sourceColumn: DAY_OF_WEEK
+		summarizeBy: none
+
+	column DAY_NAME
+		dataType: string
+		sourceColumn: DAY_NAME
+		summarizeBy: none
+		sortByColumn: DAY_OF_WEEK
+
+	column IS_WEEKEND
+		dataType: boolean
+		sourceColumn: IS_WEEKEND
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition DIM_DATE = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "DIM_DATE", Kind = "Table"]}[Data]
+				in
+				    Tbl

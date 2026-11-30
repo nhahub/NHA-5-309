@@ -1,0 +1,11 @@
+.git
+Data
+exports
+checkpoints
+serving
+landing
+state
+reports
+**/__pycache__
+.env
+*.pbix

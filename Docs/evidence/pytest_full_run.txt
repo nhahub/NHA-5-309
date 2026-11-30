@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/repo
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 61 items / 1 skipped
+
+tests/test_dashboard.py::test_kpi_summary_matches_serving_tables PASSED  [  1%]
+tests/test_dashboard.py::test_every_chart_query_returns_data PASSED      [  3%]
+tests/test_dashboard.py::test_missing_database_is_handled PASSED         [  4%]
+tests/test_dashboard.py::test_app_renders_with_data PASSED               [  6%]
+tests/test_dashboard.py::test_app_empty_state PASSED                     [  8%]
+tests/test_dwh_batch.py::test_full_batch_is_valid_and_matches_registry PASSED [  9%]
+tests/test_dwh_batch.py::test_reject_trail_matches_injected_dirty_rows PASSED [ 11%]
+tests/test_dwh_batch.py::test_sales_facts_equal_independent_pandas_calculation PASSED [ 13%]
+tests/test_dwh_batch.py::test_delivery_kpis_equal_independent_pandas_calculation PASSED [ 14%]
+tests/test_dwh_batch.py::test_unknown_members_and_orphans PASSED         [ 16%]
+tests/test_dwh_batch.py::test_referential_integrity_independently_checked PASSED [ 18%]
+tests/test_dwh_batch.py::test_orders_without_items_are_kept_in_shipments PASSED [ 19%]
+tests/test_dwh_batch.py::test_incremental_slice_is_smaller_but_complete PASSED [ 21%]
+tests/test_dwh_batch.py::test_first_incremental_run_without_state_is_a_full_load PASSED [ 22%]
+tests/test_dwh_batch.py::test_watermark_never_moves_backwards PASSED     [ 24%]
+tests/test_dwh_batch.py::test_validator_detects_corruption PASSED        [ 26%]
+tests/test_ingestion.py::test_csv_to_json_is_lossless_for_all_entities PASSED [ 27%]
+tests/test_ingestion.py::test_event_id_is_deterministic_and_content_sensitive PASSED [ 29%]
+tests/test_ingestion.py::test_invalid_csv_rows_are_flagged PASSED        [ 31%]
+tests/test_ingestion.py::test_end_to_end_producer_consumer_verify PASSED [ 32%]
+tests/test_ingestion.py::test_rate_limiting_uses_injected_clock PASSED   [ 34%]
+tests/test_ingestion.py::test_injected_invalid_messages_are_rejected_not_lost PASSED [ 36%]
+tests/test_ingestion.py::test_tampered_payload_detected_by_checksum PASSED [ 37%]
+tests/test_ingestion.py::test_consumer_validation_reasons PASSED         [ 39%]
+tests/test_ingestion.py::test_delivery_failure_goes_to_failed_file PASSED [ 40%]
+tests/test_ingestion.py::test_resume_does_not_resend PASSED              [ 42%]
+tests/test_ingestion.py::test_consumer_survives_transient_error_and_stops_on_fatal PASSED [ 44%]
+tests/test_ingestion.py::test_offsets_committed_only_after_flush PASSED  [ 45%]
+tests/test_ingestion.py::test_file_sink_runs_the_real_producer_path_without_a_broker PASSED [ 47%]
+tests/test_powerbi.py::test_generated_files_are_up_to_date PASSED        [ 49%]
+tests/test_powerbi.py::test_relationships_reference_real_columns_and_every_fact_has_an_active_date_path PASSED [ 50%]
+tests/test_powerbi.py::test_every_dax_reference_exists_in_the_warehouse_schema PASSED [ 52%]
+tests/test_powerbi.py::test_tmdl_tables_and_partitions_match_snowflake_objects PASSED [ 54%]
+tests/test_powerbi.py::test_json_artifacts_are_valid PASSED              [ 55%]
+tests/test_snowflake.py::test_committed_sql_is_up_to_date PASSED         [ 57%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[00_setup.sql] PASSED [ 59%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[01_ddl_staging.sql] PASSED [ 60%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[02_ddl_dwh.sql] PASSED [ 62%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[03_merge.sql] PASSED [ 63%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[04_validation.sql] PASSED [ 65%]
+tests/test_snowflake.py::test_every_statement_parses_as_snowflake[05_views.sql] PASSED [ 67%]
+tests/test_snowflake.py::test_ddl_declares_every_pk_and_fk_of_the_model PASSED [ 68%]
+tests/test_snowflake.py::test_full_load_then_validation_is_clean PASSED  [ 70%]
+tests/test_snowflake.py::test_merge_is_idempotent_and_incremental_batch_changes_nothing_twice PASSED [ 72%]
+tests/test_snowflake.py::test_changed_rows_are_updated_and_new_rows_inserted PASSED [ 73%]
+tests/test_snowflake.py::test_validation_sql_detects_broken_warehouse PASSED [ 75%]
+tests/test_snowflake.py::test_views_and_kpis_match_independent_calculation PASSED [ 77%]
+tests/test_snowflake.py::test_loader_happy_path_order_and_transaction PASSED [ 78%]
+tests/test_snowflake.py::test_failed_validation_aborts_before_watermark PASSED [ 80%]
+tests/test_snowflake.py::test_merge_error_rolls_back PASSED              [ 81%]
+tests/test_snowflake.py::test_row_count_mismatch_after_copy_is_fatal PASSED [ 83%]
+tests/test_snowflake.py::test_dry_run_touches_nothing_and_needs_no_credentials PASSED [ 85%]
+tests/test_snowflake.py::test_missing_credentials_error_names_variables_but_never_values PASSED [ 86%]
+tests/test_snowflake.py::test_no_secrets_committed PASSED                [ 88%]
+tests/test_streaming.py::test_all_queries_wrote_progress PASSED          [ 90%]
+tests/test_streaming.py::test_orders_aggregate_is_deduplicated_and_validated PASSED [ 91%]
+tests/test_streaming.py::test_every_message_is_accounted_for PASSED      [ 93%]
+tests/test_streaming.py::test_revenue_matches_source_for_valid_items PASSED [ 95%]
+tests/test_streaming.py::test_late_delivery_kpi_is_consistent PASSED     [ 96%]
+tests/test_streaming.py::test_quarantine_has_reasons_and_parquet_history PASSED [ 98%]
+tests/test_streaming.py::test_restart_from_checkpoint_does_not_double_count PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_dashboard.py::test_kpi_summary_matches_serving_tables
+
+tests/test_dwh_batch.py::test_incremental_slice_is_smaller_but_complete
+  /usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py:7866: RuntimeWarning: overflow encountered in scalar subtract
+    diff = np_sequence[1] - np_sequence[0]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------------- generated xml file: /tmp/junit.xml ----------------------
+============ 61 passed, 1 skipped, 2 warnings in 279.18s (0:04:39) =============
+PYTEST_EXIT=0

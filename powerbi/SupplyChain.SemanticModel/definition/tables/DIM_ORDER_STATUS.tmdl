@@ -1,0 +1,51 @@
+table DIM_ORDER_STATUS
+	description: "one row per order status"
+
+	column ORDER_STATUS_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ORDER_STATUS_KEY
+		summarizeBy: none
+
+	column ORDER_STATUS
+		dataType: string
+		sourceColumn: ORDER_STATUS
+		summarizeBy: none
+
+	column STATUS_STAGE
+		dataType: int64
+		sourceColumn: STATUS_STAGE
+		summarizeBy: none
+
+	column IS_FINAL
+		dataType: boolean
+		sourceColumn: IS_FINAL
+		summarizeBy: none
+
+	column IS_SUCCESSFUL
+		dataType: boolean
+		sourceColumn: IS_SUCCESSFUL
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition DIM_ORDER_STATUS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "DIM_ORDER_STATUS", Kind = "Table"]}[Data]
+				in
+				    Tbl

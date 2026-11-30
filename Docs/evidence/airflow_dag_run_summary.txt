@@ -1,0 +1,7 @@
+Marking task as SUCCESS. dag_id=supply_chain_batch_dwh, task_id=qa_validate_sources, run_id=manual__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=, end
+Marking task as SUCCESS. dag_id=supply_chain_batch_dwh, task_id=gold_analytics, run_id=manual__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=, end_date
+Marking task as SUCCESS. dag_id=supply_chain_batch_dwh, task_id=build_dwh, run_id=manual__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=, end_date=2026
+Snowflake credentials not configured -> load skipped; the validated batch stays in the export directory.
+Marking task as SUCCESS. dag_id=supply_chain_batch_dwh, task_id=should_load_snowflake, run_id=manual__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=, e
+Marking run <DagRun supply_chain_batch_dwh @ 2026-11-29 00:00:00+00:00: manual__2026-11-29T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> success
+DagRun Finished: dag_id=supply_chain_batch_dwh, execution_date=2026-11-29 00:00:00+00:00, run_id=manual__2026-11-29T00:00:00+00:00, run_start_date=2026-11-29 00:00:00+00:00, r

@@ -1,0 +1,91 @@
+table DIM_PRODUCT
+	description: "one row per product"
+
+	column PRODUCT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PRODUCT_KEY
+		summarizeBy: none
+
+	column PRODUCT_ID
+		dataType: string
+		sourceColumn: PRODUCT_ID
+		summarizeBy: none
+
+	column CATEGORY_NAME_PT
+		dataType: string
+		sourceColumn: CATEGORY_NAME_PT
+		summarizeBy: none
+
+	column CATEGORY_NAME_EN
+		dataType: string
+		sourceColumn: CATEGORY_NAME_EN
+		summarizeBy: none
+
+	column NAME_LENGTH
+		dataType: int64
+		sourceColumn: NAME_LENGTH
+		summarizeBy: none
+
+	column DESCRIPTION_LENGTH
+		dataType: int64
+		sourceColumn: DESCRIPTION_LENGTH
+		summarizeBy: none
+
+	column PHOTOS_QTY
+		dataType: int64
+		sourceColumn: PHOTOS_QTY
+		summarizeBy: none
+
+	column WEIGHT_G
+		dataType: double
+		sourceColumn: WEIGHT_G
+		summarizeBy: none
+
+	column LENGTH_CM
+		dataType: double
+		sourceColumn: LENGTH_CM
+		summarizeBy: none
+
+	column HEIGHT_CM
+		dataType: double
+		sourceColumn: HEIGHT_CM
+		summarizeBy: none
+
+	column WIDTH_CM
+		dataType: double
+		sourceColumn: WIDTH_CM
+		summarizeBy: none
+
+	column VOLUME_CM3
+		dataType: double
+		sourceColumn: VOLUME_CM3
+		summarizeBy: none
+
+	column SIZE_CLASS
+		dataType: string
+		sourceColumn: SIZE_CLASS
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition DIM_PRODUCT = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "DIM_PRODUCT", Kind = "Table"]}[Data]
+				in
+				    Tbl

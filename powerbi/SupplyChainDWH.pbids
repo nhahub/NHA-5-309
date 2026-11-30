@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "connections": [
+    {
+      "details": {
+        "protocol": "snowflake",
+        "address": {
+          "server": "YOUR_ACCOUNT.snowflakecomputing.com",
+          "warehouse": "SUPPLY_CHAIN_WH"
+        },
+        "authentication": null,
+        "query": null
+      },
+      "options": {},
+      "mode": "Import"
+    }
+  ]
+}

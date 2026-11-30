@@ -1,0 +1,5 @@
+airflow tests (isolated venv, apache-airflow 2.10.5):
+tests/test_airflow_dag.py::test_tasks_and_dependencies PASSED            [ 33%]
+tests/test_airflow_dag.py::test_dag_has_no_logic_of_its_own_only_calls_project_scripts PASSED [ 66%]
+tests/test_airflow_dag.py::test_load_is_skipped_without_credentials PASSED [100%]
+============================== 3 passed in 0.88s ===============================

@@ -1,0 +1,88 @@
+table FACT_PAYMENTS
+	description: "one row per payment (order_id, payment_sequential)"
+
+	measure 'Payment Value' = SUM(FACT_PAYMENTS[PAYMENT_VALUE])
+		formatString: #,0.00
+		displayFolder: Payments
+
+	measure 'Avg Installments' = AVERAGE(FACT_PAYMENTS[INSTALLMENTS])
+		formatString: 0.0
+		displayFolder: Payments
+
+	column PAYMENT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PAYMENT_KEY
+		summarizeBy: none
+
+	column ORDER_ID
+		dataType: string
+		sourceColumn: ORDER_ID
+		summarizeBy: none
+
+	column PAYMENT_SEQUENTIAL
+		dataType: int64
+		sourceColumn: PAYMENT_SEQUENTIAL
+		summarizeBy: none
+
+	column SHIPMENT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SHIPMENT_KEY
+		summarizeBy: none
+
+	column CUSTOMER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_KEY
+		summarizeBy: none
+
+	column PAYMENT_TYPE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PAYMENT_TYPE_KEY
+		summarizeBy: none
+
+	column PURCHASE_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PURCHASE_DATE_KEY
+		summarizeBy: none
+
+	column PURCHASE_TS
+		dataType: dateTime
+		sourceColumn: PURCHASE_TS
+		summarizeBy: none
+
+	column INSTALLMENTS
+		dataType: int64
+		sourceColumn: INSTALLMENTS
+		summarizeBy: none
+
+	column PAYMENT_VALUE
+		dataType: decimal
+		sourceColumn: PAYMENT_VALUE
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition FACT_PAYMENTS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "FACT_PAYMENTS", Kind = "Table"]}[Data]
+				in
+				    Tbl

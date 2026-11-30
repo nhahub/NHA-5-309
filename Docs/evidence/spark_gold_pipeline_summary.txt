@@ -1,0 +1,2 @@
+SUMMARY {'PASS': 83, 'INFO': 9, 'WARNING': 4, 'FAIL': 0}  -> /tmp/spark_reports_clean/qa_report.md
+GOLD VERIFICATION: 51 passed, 0 failed

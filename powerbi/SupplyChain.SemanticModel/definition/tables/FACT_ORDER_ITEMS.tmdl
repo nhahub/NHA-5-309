@@ -1,0 +1,187 @@
+table FACT_ORDER_ITEMS
+	description: "one row per order line (order_id, order_item_id)"
+
+	measure 'Revenue' = SUM(FACT_ORDER_ITEMS[PRICE])
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Freight' = SUM(FACT_ORDER_ITEMS[FREIGHT_VALUE])
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'GMV' = SUM(FACT_ORDER_ITEMS[ITEM_TOTAL])
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Items Sold' = COUNTROWS(FACT_ORDER_ITEMS)
+		formatString: #,0
+		displayFolder: Sales
+
+	measure 'Revenue PM' = CALCULATE([Revenue], DATEADD(DIM_DATE[FULL_DATE], -1, MONTH))
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Revenue MoM %' = DIVIDE([Revenue] - [Revenue PM], [Revenue PM])
+		formatString: 0.0%
+		displayFolder: Sales
+
+	measure 'Revenue YTD' = TOTALYTD([Revenue], DIM_DATE[FULL_DATE])
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Revenue by Delivery Date' = CALCULATE([Revenue], USERELATIONSHIP(FACT_ORDER_ITEMS[DELIVERED_DATE_KEY], DIM_DATE[DATE_KEY]))
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Revenue by Seller State' = CALCULATE([Revenue], USERELATIONSHIP(FACT_ORDER_ITEMS[SELLER_GEOGRAPHY_KEY], DIM_GEOGRAPHY[GEOGRAPHY_KEY]))
+		formatString: #,0.00
+		displayFolder: Sales
+
+	measure 'Avg Item Price' = AVERAGE(FACT_ORDER_ITEMS[PRICE])
+		formatString: #,0.00
+		displayFolder: Sales
+
+	column ORDER_ITEM_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ORDER_ITEM_KEY
+		summarizeBy: none
+
+	column ORDER_ID
+		dataType: string
+		sourceColumn: ORDER_ID
+		summarizeBy: none
+
+	column ORDER_ITEM_ID
+		dataType: int64
+		sourceColumn: ORDER_ITEM_ID
+		summarizeBy: none
+
+	column SHIPMENT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SHIPMENT_KEY
+		summarizeBy: none
+
+	column CUSTOMER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_KEY
+		summarizeBy: none
+
+	column PRODUCT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PRODUCT_KEY
+		summarizeBy: none
+
+	column SELLER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SELLER_KEY
+		summarizeBy: none
+
+	column SELLER_GEOGRAPHY_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SELLER_GEOGRAPHY_KEY
+		summarizeBy: none
+
+	column CUSTOMER_GEOGRAPHY_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_GEOGRAPHY_KEY
+		summarizeBy: none
+
+	column ORDER_STATUS_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ORDER_STATUS_KEY
+		summarizeBy: none
+
+	column PURCHASE_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PURCHASE_DATE_KEY
+		summarizeBy: none
+
+	column SHIPPING_LIMIT_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SHIPPING_LIMIT_DATE_KEY
+		summarizeBy: none
+
+	column DELIVERED_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: DELIVERED_DATE_KEY
+		summarizeBy: none
+
+	column ESTIMATED_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ESTIMATED_DATE_KEY
+		summarizeBy: none
+
+	column PURCHASE_TS
+		dataType: dateTime
+		sourceColumn: PURCHASE_TS
+		summarizeBy: none
+
+	column PRICE
+		dataType: decimal
+		sourceColumn: PRICE
+		summarizeBy: none
+
+	column FREIGHT_VALUE
+		dataType: decimal
+		sourceColumn: FREIGHT_VALUE
+		summarizeBy: none
+
+	column ITEM_TOTAL
+		dataType: decimal
+		sourceColumn: ITEM_TOTAL
+		summarizeBy: none
+
+	column IS_DELIVERED
+		dataType: int64
+		sourceColumn: IS_DELIVERED
+		summarizeBy: none
+
+	column IS_LATE
+		dataType: int64
+		sourceColumn: IS_LATE
+		summarizeBy: none
+
+	column DELIVERY_DAYS
+		dataType: int64
+		sourceColumn: DELIVERY_DAYS
+		summarizeBy: none
+
+	column DELAY_DAYS
+		dataType: int64
+		sourceColumn: DELAY_DAYS
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition FACT_ORDER_ITEMS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "FACT_ORDER_ITEMS", Kind = "Table"]}[Data]
+				in
+				    Tbl

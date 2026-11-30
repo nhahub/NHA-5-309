@@ -1,0 +1,16 @@
+{
+  "name": "Supply Chain",
+  "dataColors": ["#1F6FEB", "#F78166", "#2DA44E", "#BF8700", "#8250DF", "#0A7EA4", "#CF222E", "#57606A"],
+  "background": "#FFFFFF",
+  "foreground": "#24292F",
+  "tableAccent": "#1F6FEB",
+  "good": "#2DA44E",
+  "neutral": "#BF8700",
+  "bad": "#CF222E",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#24292F"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#57606A"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F6FEB"}
+  },
+  "visualStyles": {"*": {"*": {"title": [{"show": true}], "border": [{"show": false}]}}}
+}

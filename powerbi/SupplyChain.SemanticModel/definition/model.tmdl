@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table DIM_DATE
+ref table DIM_GEOGRAPHY
+ref table DIM_CUSTOMER
+ref table DIM_SELLER
+ref table DIM_PRODUCT
+ref table DIM_PAYMENT_TYPE
+ref table DIM_ORDER_STATUS
+ref table FACT_SHIPMENTS
+ref table FACT_ORDER_ITEMS
+ref table FACT_PAYMENTS
+ref table FACT_REVIEWS
+
+ref expression SnowflakeServer
+ref expression SnowflakeWarehouse
+ref expression SnowflakeDatabase

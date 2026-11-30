@@ -1,0 +1,3 @@
+streamlit>=1.67,<2     # redesign uses sidebar theme options, width="stretch", keyed containers (tested on 1.67.0)
+plotly>=5.24.1                # rounded bars (marker.cornerradius) need plotly.js >= 2.35
+pandas>=2.2

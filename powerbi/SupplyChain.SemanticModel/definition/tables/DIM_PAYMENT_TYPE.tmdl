@@ -1,0 +1,41 @@
+table DIM_PAYMENT_TYPE
+	description: "one row per payment method"
+
+	column PAYMENT_TYPE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PAYMENT_TYPE_KEY
+		summarizeBy: none
+
+	column PAYMENT_TYPE
+		dataType: string
+		sourceColumn: PAYMENT_TYPE
+		summarizeBy: none
+
+	column PAYMENT_GROUP
+		dataType: string
+		sourceColumn: PAYMENT_GROUP
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition DIM_PAYMENT_TYPE = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "DIM_PAYMENT_TYPE", Kind = "Table"]}[Data]
+				in
+				    Tbl

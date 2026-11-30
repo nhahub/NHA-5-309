@@ -1,0 +1,33 @@
+# Generated / local data (regenerate with `make datagen`)
+/data/
+/Data/
+/landing/
+/serving/
+/checkpoints/
+/artifacts/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+
+# Secrets
+.env
+*.p8
+*.pem
+
+# runtime artefacts
+/exports/
+/checkpoints/
+/serving/
+/landing/
+/state/
+/reports/dwh/
+.producer_state.json
+producer_failed.jsonl
+__pycache__/
+*.pyc
+.pytest_cache/

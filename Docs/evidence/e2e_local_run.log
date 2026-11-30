@@ -1,0 +1,39 @@
+================ 0. synthetic Olist data (1500 orders) -> /tmp/sc_e2e/Data ================
+Generated synthetic Olist data: {'rows': {'olist_customers_dataset.csv': 1501, 'olist_sellers_dataset.csv': 51, 'olist_products_dataset.csv': 501, 'olist_geolocation_dataset.csv': 254, 'product_catego
+================ A1. CSV -> JSON -> producer (file sink instead of Kafka), 2% corrupted events injected ================
+2026-11-29 00:53:12,884 INFO producer: DONE sent=6293 delivered=6293 failed=0 invalid_csv_rows=0 injected_invalid=116 per_topic={'orders': 1500, 'order_items': 1793, 'order_payments': 1547, 'order_reviews': 1453}
+================ B1. Spark Structured Streaming -> serving store (+ parquet history, quarantine) ================
+2026-11-29 00:54:00,311 INFO stream_job: [kpi_items] batch 1 -> 0 rows
+================ B2. Dashboard KPIs read from the serving store ================
+{
+ "orders": 1477.0,
+ "delivered": 1440.0,
+ "late": 80.0,
+ "late_rate": 0.056,
+ "avg_delivery_days": 11.338,
+ "items": 1758.0,
+ "revenue": 196296.67,
+ "freight": 35250.15,
+ "avg_order_value": 132.902,
+ "avg_review": 4.27,
+ "reviews": 1428.0,
+ "bad_messages": 118.0,
+ "messages": 6293.0,
+ "invalid_rate": 0.019
+}
+================ C1. Spark batch -> validated star schema (full load, watermark committed) ================
+2026-11-29 00:55:23,110 INFO dwh_build: validation: {'PASS': 81, 'WARN': 0, 'FAIL': 0}
+2026-11-29 00:55:26,985 INFO dwh_build: batch full1 published: {'DIM_DATE': 642, 'DIM_GEOGRAPHY': 125, 'DIM_CUSTOMER': 1501, 'DIM_SELLER': 51, 'DIM_PRODUCT': 501, 'DIM_PAYMENT_TYPE': 6, 'DIM_ORDER_STATUS': 9, 'FACT_SHIPMENTS': 1500, 'FACT_ORDER_ITEMS': 1787, 'FACT_PAYMENTS': 1547, 'FACT_REVIEWS': 14
+================ C2. Spark batch -> incremental load (slice since watermark - 30d) ================
+2026-11-29 00:56:51,118 INFO dwh_build: validation: {'PASS': 77, 'WARN': 0, 'FAIL': 0}
+2026-11-29 00:56:54,361 INFO dwh_build: batch incr1 published: {'DIM_DATE': 642, 'DIM_GEOGRAPHY': 125, 'DIM_CUSTOMER': 1501, 'DIM_SELLER': 51, 'DIM_PRODUCT': 501, 'DIM_PAYMENT_TYPE': 6, 'DIM_ORDER_STATUS': 9, 'FACT_SHIPMENTS': 144, 'FACT_ORDER_ITEMS': 167, 'FACT_PAYMENTS': 145, 'FACT_REVIEWS': 137}
+================ C3. Warehouse load: real snowflake/dwh/*.sql executed in DuckDB (Snowflake emulation), then KPIs ================
+batch full1: merged; validation checks=52 violations=0
+batch incr1: merged; validation checks=52 violations=0
+rows: {'DIM_CUSTOMER': 1501, 'DIM_PRODUCT': 501, 'FACT_SHIPMENTS': 1500, 'FACT_ORDER_ITEMS': 1787, 'FACT_PAYMENTS': 1547, 'FACT_REVIEWS': 1453}
+KPIs: [(Decimal('198838.95'), 1483, 0.0574)]
+Top categories: [('health_beauty', Decimal('15779')), ('housewares', Decimal('14093')), ('pc_gamer', Decimal('11991'))]
+================ C4. Snowflake loader plan (dry-run: no connection opened) ================
+statements in the load plan: 156
+E2E OK - artefacts in /tmp/sc_e2e
+E2E_EXIT=0

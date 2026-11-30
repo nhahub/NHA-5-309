@@ -1,0 +1,207 @@
+table FACT_SHIPMENTS
+	description: "one row per order (= one shipment / delivery)"
+
+	measure 'Orders' = COUNTROWS(FACT_SHIPMENTS)
+		formatString: #,0
+		displayFolder: Orders
+
+	measure 'Orders with Items' = CALCULATE(COUNTROWS(FACT_SHIPMENTS), FACT_SHIPMENTS[ITEM_COUNT] > 0)
+		formatString: #,0
+		displayFolder: Orders
+
+	measure 'Avg Order Value' = DIVIDE(SUM(FACT_SHIPMENTS[ORDER_TOTAL]), [Orders with Items])
+		formatString: #,0.00
+		displayFolder: Orders
+
+	measure 'Cancellation Rate' = DIVIDE(CALCULATE(COUNTROWS(FACT_SHIPMENTS), DIM_ORDER_STATUS[ORDER_STATUS] = "canceled"), COUNTROWS(FACT_SHIPMENTS))
+		formatString: 0.0%
+		displayFolder: Orders
+
+	measure 'Delivered Orders' = SUM(FACT_SHIPMENTS[IS_DELIVERED])
+		formatString: #,0
+		displayFolder: Delivery
+
+	measure 'Late Orders' = SUM(FACT_SHIPMENTS[IS_LATE])
+		formatString: #,0
+		displayFolder: Delivery
+
+	measure 'Late Delivery %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+
+	measure 'On-Time Delivery %' = 1 - [Late Delivery %]
+		formatString: 0.0%
+		displayFolder: Delivery
+
+	measure 'Avg Delivery Days' = AVERAGE(FACT_SHIPMENTS[DELIVERY_DAYS])
+		formatString: 0.0
+		displayFolder: Delivery
+
+	measure 'Avg Delay Days (late orders)' = CALCULATE(AVERAGE(FACT_SHIPMENTS[DELAY_DAYS]), FACT_SHIPMENTS[IS_LATE] = 1)
+		formatString: 0.0
+		displayFolder: Delivery
+
+	measure 'Avg Approval Hours' = AVERAGE(FACT_SHIPMENTS[APPROVAL_HOURS])
+		formatString: 0.0
+		displayFolder: Delivery
+
+	measure 'Avg Transit Days' = AVERAGE(FACT_SHIPMENTS[TRANSIT_DAYS])
+		formatString: 0.0
+		displayFolder: Delivery
+
+	column SHIPMENT_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: SHIPMENT_KEY
+		summarizeBy: none
+
+	column ORDER_ID
+		dataType: string
+		sourceColumn: ORDER_ID
+		summarizeBy: none
+
+	column CUSTOMER_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_KEY
+		summarizeBy: none
+
+	column CUSTOMER_GEOGRAPHY_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CUSTOMER_GEOGRAPHY_KEY
+		summarizeBy: none
+
+	column ORDER_STATUS_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ORDER_STATUS_KEY
+		summarizeBy: none
+
+	column PURCHASE_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: PURCHASE_DATE_KEY
+		summarizeBy: none
+
+	column APPROVED_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: APPROVED_DATE_KEY
+		summarizeBy: none
+
+	column CARRIER_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: CARRIER_DATE_KEY
+		summarizeBy: none
+
+	column DELIVERED_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: DELIVERED_DATE_KEY
+		summarizeBy: none
+
+	column ESTIMATED_DATE_KEY
+		dataType: int64
+		isHidden
+		sourceColumn: ESTIMATED_DATE_KEY
+		summarizeBy: none
+
+	column PURCHASE_TS
+		dataType: dateTime
+		sourceColumn: PURCHASE_TS
+		summarizeBy: none
+
+	column ITEM_COUNT
+		dataType: int64
+		sourceColumn: ITEM_COUNT
+		summarizeBy: none
+
+	column ITEMS_VALUE
+		dataType: decimal
+		sourceColumn: ITEMS_VALUE
+		summarizeBy: none
+
+	column FREIGHT_VALUE
+		dataType: decimal
+		sourceColumn: FREIGHT_VALUE
+		summarizeBy: none
+
+	column ORDER_TOTAL
+		dataType: decimal
+		sourceColumn: ORDER_TOTAL
+		summarizeBy: none
+
+	column PAYMENT_VALUE
+		dataType: decimal
+		sourceColumn: PAYMENT_VALUE
+		summarizeBy: none
+
+	column REVIEW_SCORE
+		dataType: double
+		sourceColumn: REVIEW_SCORE
+		summarizeBy: none
+
+	column APPROVAL_HOURS
+		dataType: double
+		sourceColumn: APPROVAL_HOURS
+		summarizeBy: none
+
+	column HANDLING_DAYS
+		dataType: int64
+		sourceColumn: HANDLING_DAYS
+		summarizeBy: none
+
+	column TRANSIT_DAYS
+		dataType: int64
+		sourceColumn: TRANSIT_DAYS
+		summarizeBy: none
+
+	column DELIVERY_DAYS
+		dataType: int64
+		sourceColumn: DELIVERY_DAYS
+		summarizeBy: none
+
+	column ESTIMATED_DAYS
+		dataType: int64
+		sourceColumn: ESTIMATED_DAYS
+		summarizeBy: none
+
+	column DELAY_DAYS
+		dataType: int64
+		sourceColumn: DELAY_DAYS
+		summarizeBy: none
+
+	column IS_DELIVERED
+		dataType: int64
+		sourceColumn: IS_DELIVERED
+		summarizeBy: none
+
+	column IS_LATE
+		dataType: int64
+		sourceColumn: IS_LATE
+		summarizeBy: none
+
+	column ROW_HASH
+		dataType: string
+		isHidden
+		sourceColumn: ROW_HASH
+		summarizeBy: none
+
+	column BATCH_ID
+		dataType: string
+		isHidden
+		sourceColumn: BATCH_ID
+		summarizeBy: none
+
+	partition FACT_SHIPMENTS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse),
+				    Db = Source{[Name = SnowflakeDatabase, Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "DWH", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "FACT_SHIPMENTS", Kind = "Table"]}[Data]
+				in
+				    Tbl

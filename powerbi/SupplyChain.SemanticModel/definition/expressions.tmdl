@@ -1,0 +1,5 @@
+expression SnowflakeServer = "YOUR_ACCOUNT.snowflakecomputing.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+expression SnowflakeWarehouse = "SUPPLY_CHAIN_WH" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+expression SnowflakeDatabase = "SUPPLY_CHAIN_DWH" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
