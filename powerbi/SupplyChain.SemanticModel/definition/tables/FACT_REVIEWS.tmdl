@@ -9,7 +9,7 @@ table FACT_REVIEWS
 		formatString: #,0
 		displayFolder: Customer
 
-	measure 'Detractor % (score <= 2)' = DIVIDE(CALCULATE(COUNTROWS(FACT_REVIEWS), FACT_REVIEWS[REVIEW_SCORE] <= 2), COUNTROWS(FACT_REVIEWS))
+	measure 'Detractor % (score 1-2)' = DIVIDE(CALCULATE(COUNTROWS(FACT_REVIEWS), FACT_REVIEWS[REVIEW_SCORE] <= 2), COUNTROWS(FACT_REVIEWS))
 		formatString: 0.0%
 		displayFolder: Customer
 

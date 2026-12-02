@@ -8,12 +8,18 @@
 > They were **not opened in Power BI Desktop** (not available in the build environment) and the report canvas
 > (`.pbix` visuals) was **not authored** – the pages below are a precise visual specification that maps 1:1 to measures in this model.
 
-## Open the model
-1. **Quick start:** double-click `SupplyChainDWH.pbids` (edit the server first), sign in with your Snowflake user, tick the 11 `DWH` tables, *Load*; Desktop auto-detects most relationships from the `*_KEY` columns.
-2. **Full model (recommended):** open the folder `SupplyChain.SemanticModel/definition` with *Tabular Editor* (File → Open → From Folder) or place it in a PBIP project (`<name>.SemanticModel/`) and open with Power BI Desktop (enable *Power BI Project (.pbip)* preview). Then edit the three parameters in `expressions.tmdl` (`SnowflakeServer`, `SnowflakeWarehouse`, `SnowflakeDatabase`) and refresh.
-3. Apply `theme.json` (View → Themes → Browse for themes).
+## Open the model (what works without a ready-made .pbix)
+There is **no .pbix in the project**: it has to be built once in Power BI Desktop (free, Windows). Everything needed to do it in ~30 minutes is generated here:
 
-Measures live in `measures.dax` (and inside the model, grouped in display folders Sales / Orders / Delivery / Payments / Customer).
+1. **Data.** Either
+   * **Snowflake** (intended): run the batch + load first (`docker compose --profile batch run --rm batch-dwh`, then `load-snowflake`). Edit `SupplyChainDWH.pbids` (`YOUR_ACCOUNT` -> your account, e.g. `xy12345.eu-west-1.snowflakecomputing.com`), double-click it, sign in, tick the 11 tables of schema `DWH` (not `STAGING`, not `ETL_*`), **Load** (Import); or
+   * **No Snowflake yet:** run only `batch-dwh`, then load the Spark Parquet with the queries in `local_parquet_queries.pq` (instructions at the top of that file). Query names must equal the table names.
+2. **Relationships:** follow `RELATIONSHIPS.md` (24 rows, 9 of them inactive), mark `DIM_DATE` as the date table.
+3. **Measures:** `measures.dax` - for each block: Modeling > New measure > paste (`Name = expression`), set the format from the header.
+4. **Theme:** View > Themes > Browse for themes > `theme.json`.
+5. **Pages:** build the 4 pages described below.
+
+`SupplyChain.SemanticModel/` (TMDL) is the same model in Power BI Project format, for Tabular Editor / PBIP workflows. It has not been opened in Desktop.
 
 ## Model
 | Relationship (many → one) | Active |

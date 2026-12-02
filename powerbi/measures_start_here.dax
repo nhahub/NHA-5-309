@@ -1,0 +1,31 @@
+// GENERATED. The 9 measures for the first page. Create them in THIS order.
+// For each block: click the table named in the header (right pane 'Data'), Home > New measure,
+// paste ONLY the line 'Name = formula', press Enter.
+
+// ---- table: FACT_ORDER_ITEMS | format: #,0.00
+Revenue = SUM(FACT_ORDER_ITEMS[PRICE])
+
+// ---- table: FACT_SHIPMENTS | format: #,0
+Orders = COUNTROWS(FACT_SHIPMENTS)
+
+// ---- table: FACT_SHIPMENTS | format: #,0
+Orders with Items = CALCULATE(COUNTROWS(FACT_SHIPMENTS), FACT_SHIPMENTS[ITEM_COUNT] > 0)
+
+// ---- table: FACT_SHIPMENTS | format: #,0.00
+Avg Order Value = DIVIDE(SUM(FACT_SHIPMENTS[ORDER_TOTAL]), [Orders with Items])
+
+// ---- table: FACT_SHIPMENTS | format: #,0
+Delivered Orders = SUM(FACT_SHIPMENTS[IS_DELIVERED])
+
+// ---- table: FACT_SHIPMENTS | format: #,0
+Late Orders = SUM(FACT_SHIPMENTS[IS_LATE])
+
+// ---- table: FACT_SHIPMENTS | format: 0.0%
+Late Delivery % = DIVIDE([Late Orders], [Delivered Orders])
+
+// ---- table: FACT_SHIPMENTS | format: 0.0%
+On-Time Delivery % = 1 - [Late Delivery %]
+
+// ---- table: FACT_REVIEWS | format: 0.00
+Avg Review Score = AVERAGE(FACT_REVIEWS[REVIEW_SCORE])
+

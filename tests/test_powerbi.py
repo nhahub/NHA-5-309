@@ -61,3 +61,73 @@ def test_json_artifacts_are_valid():
     for f in ("theme.json", "SupplyChainDWH.pbids", "SupplyChain.SemanticModel/definition.pbism"):
         json.load(open(os.path.join(ROOT, "powerbi", f)))
     assert json.load(open(os.path.join(ROOT, "powerbi", "theme.json")))["dataColors"]
+
+
+# ---------------------------------------------------------------------------------------------- manual-setup helpers
+def _measure_blocks():
+    txt = open(os.path.join(ROOT, "powerbi", "measures.dax"), encoding="utf-8").read()
+    return [m for m in re.findall(r"^(?!//)(\S.*?) = (.+)$", txt, re.M)]
+
+
+def test_measures_dax_is_paste_ready_for_new_measure():
+    blocks = _measure_blocks()
+    assert len(blocks) == len(G.MEASURES)
+    names = [n for n, _ in blocks]
+    assert names == [m[1] for m in G.MEASURES] and len(set(names)) == len(names)
+    for n, expr in blocks:
+        assert not re.search(r"[=\[\]<>]", n), n                       # a name containing '=' or brackets breaks "Name = expr"
+        assert expr.count("(") == expr.count(")"), n
+    # a measure may only reference measures created BEFORE it (the user pastes them in file order)
+    for i, (n, expr) in enumerate(blocks):
+        refs = set(re.findall(r"(?<![A-Z_])\[([^\]]+)\]", re.sub(r"\b[A-Z_]+\[[A-Z_]+\]", "", expr)))
+        assert refs <= set(names[:i]), (n, refs - set(names[:i]))
+
+
+def test_relationships_checklist_lists_every_relationship():
+    doc = open(os.path.join(ROOT, "powerbi", "RELATIONSHIPS.md"), encoding="utf-8").read()
+    rels = G.relationships()
+    rows = re.findall(r"^\| \d+ \| (\S+) \| (\S+) \| (Yes|No) \|$", doc, re.M)
+    assert len(rows) == len(rels) == 24 and sum(r[2] == "No" for r in rows) == 9
+    for (fact, col, parent, pcol, active), (a, b, act) in zip(rels, rows):
+        assert (a, b, act) == (f"{fact}[{col}]", f"{parent}[{pcol}]", "Yes" if active else "No")
+
+
+def test_local_parquet_queries_cover_every_table():
+    txt = open(os.path.join(ROOT, "powerbi", "local_parquet_queries.pq"), encoding="utf-8").read()
+    blocks = dict(re.findall(r"// ===== (\w+) =====\n(.*?)(?=\n// =====|\Z)", txt, re.S))
+    assert set(blocks) == {"ExportFolder", *M.LOAD_ORDER}
+    for t in M.LOAD_ORDER:
+        b = blocks[t]
+        assert f'"\\{t}"' in b and "Parquet.Document" in b and b.count("{") == b.count("}") and b.count("let") == 1 and "\nin\n" in b
+
+
+# ---------------------------------------------------------------------------------------------- first-time-user helpers
+def test_start_here_measures_are_a_dependency_safe_subset_of_the_full_list():
+    txt = open(os.path.join(ROOT, "powerbi", "measures_start_here.dax"), encoding="utf-8").read()
+    blocks = re.findall(r"^(?!//)(\S.*?) = (.+)$", txt, re.M)
+    full = {m[1]: m[2] for m in G.MEASURES}
+    assert [n for n, _ in blocks] == G.START_HERE and all(full[n] == e for n, e in blocks)
+    names = [n for n, _ in blocks]
+    for i, (n, e) in enumerate(blocks):
+        refs = set(re.findall(r"(?<![A-Z_])\[([^\]]+)\]", re.sub(r"\b[A-Z_]+\[[A-Z_]+\]", "", e)))
+        assert refs <= set(names[:i]), n                       # works when only these 9 exist, in this order
+
+
+def test_make_powerbi_queries_writes_ready_to_paste_files_with_the_real_path(tmp_path, monkeypatch):
+    import importlib
+    import json
+    mod = importlib.import_module("scripts.make_powerbi_queries")
+    export = tmp_path / "exports" / "dwh"
+    for t in M.LOAD_ORDER:
+        d = export / "B1" / t
+        d.mkdir(parents=True)
+        (d / "part-0.snappy.parquet").write_bytes(b"x")
+        (d / ".part-0.snappy.parquet.crc").write_bytes(b"x")
+    (export / "latest.json").write_text(json.dumps({"batch_id": "B1"}))
+    monkeypatch.setattr(mod, "ROOT", str(tmp_path))
+    assert mod.main([str(export)]) == 0
+    files = sorted(os.listdir(tmp_path / "powerbi" / "queries"))
+    assert files == sorted(t + ".m" for t in M.LOAD_ORDER)
+    body = (tmp_path / "powerbi" / "queries" / "FACT_SHIPMENTS.m").read_text()
+    assert str(export / "B1" / "FACT_SHIPMENTS") in body and "Parquet.Document" in body and body.count("{") == body.count("}")
+    assert mod.main([str(tmp_path / "nowhere")]) == 1                     # clear failure when the batch has not been run
