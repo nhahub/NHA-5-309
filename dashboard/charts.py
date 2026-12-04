@@ -1,8 +1,8 @@
 """Chart builders (DataFrame -> styled Plotly figure, or None when there is nothing to draw).
 
 Same data and encodings as the original dashboard; only the look changed.  Colour semantics are fixed across the app:
-sage = positive / delivered, terracotta = late / rejected / cancelled, blue = information, sand = neutral,
-lavender = secondary categories.
+teal = positive / delivered, amber = late / rejected / cancelled, aqua = information, sand = neutral,
+indigo = secondary categories.
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def late_by_state(df):
         return None
     d = df.head(12)
     fig = px.bar(d, x="customer_state", y="late_rate", color="avg_days", labels={"customer_state": "State", "late_rate": "Late rate", "avg_days": "avg days"},
-                 color_continuous_scale=[T.SAND, T.TERRA])
+                 color_continuous_scale=[T.SAND, T.AMBER])
     fig.update_yaxes(tickformat=".0%")
     fig.update_layout(coloraxis_colorbar=dict(title="avg days", thickness=10, len=0.6, tickfont=dict(color=T.MUTED, size=10)))
     return T.style(fig, "Late-delivery rate by customer state")
@@ -55,7 +55,7 @@ def late_by_state(df):
 def orders_timeline(df):
     if not _ok(df):
         return None
-    fig = px.line(df, x="window_start", y=["orders", "late_orders"], color_discrete_map={"orders": T.SAGE, "late_orders": T.TERRA},
+    fig = px.line(df, x="window_start", y=["orders", "late_orders"], color_discrete_map={"orders": T.TEAL, "late_orders": T.AMBER},
                   labels={"value": "Orders", "window_start": "", "variable": ""})
     fig.update_traces(line=dict(width=2.6))
     fig.for_each_trace(lambda t: t.update(name={"orders": "Orders", "late_orders": "Late orders"}.get(t.name, t.name)))
@@ -66,7 +66,7 @@ def orders_timeline(df):
 def revenue_timeline(df):
     if not _ok(df):
         return None
-    fig = px.area(df, x="window_start", y=["revenue", "freight"], color_discrete_map={"revenue": T.BLUE, "freight": T.SAND},
+    fig = px.area(df, x="window_start", y=["revenue", "freight"], color_discrete_map={"revenue": T.AQUA, "freight": T.SAND},
                   labels={"value": "R$", "window_start": "", "variable": ""})
     fig.for_each_trace(lambda t: t.update(name={"revenue": "Revenue", "freight": "Freight"}.get(t.name, t.name), line=dict(width=1.8)))
     _time_axis(fig, df)
@@ -78,7 +78,7 @@ def top_categories(df):
         return None
     d = df.sort_values("revenue").assign(full=lambda x: x["category"].astype(str))
     d["category"] = d["full"].map(lambda c: c if len(c) <= 24 else c[:23] + "…")
-    fig = px.bar(d, x="revenue", y="category", orientation="h", color_discrete_sequence=[T.BLUE], custom_data=["full"],
+    fig = px.bar(d, x="revenue", y="category", orientation="h", color_discrete_sequence=[T.AQUA], custom_data=["full"],
                  labels={"revenue": "Revenue (R$)", "category": ""})
     fig.update_traces(hovertemplate="%{customdata[0]}<br>R$ %{x:,.0f}<extra></extra>")
     return T.style(fig, "Top 10 categories by revenue", height=380)
@@ -88,7 +88,7 @@ def top_sellers(df):
     if not _ok(df):
         return None
     d = df.assign(label=df["seller"].astype(str) + " · " + df["seller_state"].fillna("?").astype(str))
-    fig = px.bar(d, x="label", y="revenue", color_discrete_sequence=[T.LAVENDER], labels={"label": "", "revenue": "Revenue (R$)"})
+    fig = px.bar(d, x="label", y="revenue", color_discrete_sequence=[T.INDIGO], labels={"label": "", "revenue": "Revenue (R$)"})
     fig.update_xaxes(tickangle=-30)
     return T.style(fig, "Top 10 sellers by revenue (state shown)")
 
@@ -115,7 +115,7 @@ def quality_by_topic(df):
     if not _ok(df):
         return None
     fig = px.bar(df, x="topic", y="messages", color="status", barmode="stack",
-                 color_discrete_map={"valid": T.SAGE, "rejected": T.TERRA}, labels={"messages": "Messages", "topic": ""})
+                 color_discrete_map={"valid": T.TEAL, "rejected": T.AMBER}, labels={"messages": "Messages", "topic": ""})
     return T.style(fig, "Valid vs rejected messages per topic", legend=True)
 
 
@@ -123,5 +123,5 @@ def quality_reasons(df):
     if not _ok(df):
         return None
     d = df.assign(label=df["topic"].astype(str) + ": " + df["reason"].astype(str)).sort_values("messages")
-    fig = px.bar(d, x="messages", y="label", orientation="h", color_discrete_sequence=[T.TERRA], labels={"messages": "Messages", "label": ""})
+    fig = px.bar(d, x="messages", y="label", orientation="h", color_discrete_sequence=[T.AMBER], labels={"messages": "Messages", "label": ""})
     return T.style(fig, "Rejection reasons", height=max(300, 90 + 34 * len(d)))

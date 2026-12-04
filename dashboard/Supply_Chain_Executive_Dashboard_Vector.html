@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Executive Dashboard (Vector SVG)</title>
+    <style>
+        :root {
+            --bg-page: #F4F5F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #0B1B34;
+            --text-secondary: #5B6578;
+            --teal-dark: #0B7F72;
+            --teal-bright: #2DD4C0;
+            --purple: #4B3FD1;
+            --amber: #B5530A;
+            --gray-neutral: #8A92A3;
+            --purple-light: #A39BE8;
+            --teal-soft: #7FC9C0;
+            --border-light: #E2E6F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 240px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--teal-bright), var(--teal-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--gray-neutral);
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #CBD5E1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: #FFFFFF;
+        }
+
+        .tab-btn.active {
+            background-color: var(--teal-bright);
+            color: var(--text-primary);
+        }
+
+        .architecture-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 11px;
+            color: #CBD5E1;
+        }
+
+        .architecture-box strong {
+            display: block;
+            color: var(--teal-bright);
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .architecture-box p {
+            line-height: 1.5;
+            color: #94A3B8;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .header-filters {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .filter-pill span {
+            color: var(--text-primary);
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 16px;
+            border-top: 3px solid var(--teal-dark);
+            box-shadow: 0 1px 3px rgba(11, 27, 52, 0.04);
+        }
+
+        .kpi-card.purple { border-top-color: var(--purple); }
+        .kpi-card.amber { border-top-color: var(--amber); }
+        .kpi-card.bright { border-top-color: var(--teal-bright); }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 6px 0;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            background: #F4F5F9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Pages & Grids */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        .grid-row-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .grid-row-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .grid-row-3 {
+            display: grid;
+            grid-template-columns: 1.1fr 1.1fr 0.9fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 1100px) {
+            .grid-row-2, .grid-row-equal, .grid-row-3 { grid-template-columns: 1fr; }
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 1px 3px rgba(11, 27, 52, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chart-subtitle {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .legend-inline {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            align-items: center;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        /* Pure Vector SVG Styling */
+        svg.vector-chart {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        svg text {
+            font-family: 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+
+        .svg-bar {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .svg-bar:hover {
+            opacity: 0.82;
+        }
+
+        /* Interactive Tooltip */
+        #svg-tooltip {
+            position: fixed;
+            background: var(--text-primary);
+            color: #FFFFFF;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Executive Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--bg-page);
+            font-size: 11px;
+        }
+
+        td {
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--bg-page);
+            color: var(--text-primary);
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge-ontime {
+            background: rgba(11, 127, 114, 0.12);
+            color: var(--teal-dark);
+        }
+
+        .badge-late {
+            background: rgba(181, 83, 10, 0.12);
+            color: var(--amber);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="svg-tooltip"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <div class="brand-logo">SC</div>
+                <div class="brand-text">
+                    <h2>Supply Chain</h2>
+                    <span>Analytics & BI Suite</span>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('page1', this)">
+                    📊 Executive & Sales Overview
+                </button>
+                <button class="tab-btn" onclick="switchTab('page2', this)">
+                    ⚙️ Operations & Data Quality
+                </button>
+            </nav>
+        </div>
+
+        <div class="architecture-box">
+            <strong>Data Architecture</strong>
+            <p>Ingestion: Apache Kafka<br>
+               Processing: Spark Streaming<br>
+               Serving Layer: Analytical DB<br>
+               Dataset: 31,081 Verified Orders</p>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-title">
+                <h1>Supply Chain Performance & Analytics Dashboard</h1>
+                <p>Consolidated Commercial, Fulfillment, and Data Pipeline Metrics (100% Vector Graphics)</p>
+            </div>
+            <div class="header-filters">
+                <div class="filter-pill">Period: <span>Q4 2026 Consolidated</span></div>
+                <div class="filter-pill">Region: <span>All States (SP, RJ, BA+)</span></div>
+                <div class="filter-pill">Currency: <span>BRL (R$)</span></div>
+            </div>
+        </header>
+
+        <!-- Unified KPI Strip -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value">31,081</div>
+                <div class="kpi-sub">29,794 Delivered</div>
+            </div>
+            <div class="kpi-card purple">
+                <div class="kpi-label">Revenue (GMV)</div>
+                <div class="kpi-value">R$ 4.29M</div>
+                <div class="kpi-sub">Exact: R$ 4,290,548</div>
+            </div>
+            <div class="kpi-card bright">
+                <div class="kpi-label">Freight Cost</div>
+                <div class="kpi-value">R$ 680.6K</div>
+                <div class="kpi-sub">15.8% of Total GMV</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">On-Time Delivery</div>
+                <div class="kpi-value">96.4%</div>
+                <div class="kpi-sub">SLA Target: &gt;95.0%</div>
+            </div>
+            <div class="kpi-card amber">
+                <div class="kpi-label">Late Deliveries</div>
+                <div class="kpi-value">3.6%</div>
+                <div class="kpi-sub">1,083 Delayed Orders</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pipeline Integrity</div>
+                <div class="kpi-value">100%</div>
+                <div class="kpi-sub">159,888 Valid Msgs</div>
+            </div>
+        </section>
+
+        <!-- PAGE 1: EXECUTIVE & SALES OVERVIEW -->
+        <div id="page1" class="page-section active">
+            <div class="grid-row-2">
+                <!-- Chart 1: Revenue & Freight Area Chart (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Revenue & Freight Trend Across Processing Intervals</div>
+                            <div class="chart-subtitle">Gross Merchandise Value (R$) vs Logistics Freight Charges</div>
+                        </div>
+                        <div class="legend-inline">
+                            <span><i class="legend-dot" style="background:#0B7F72;"></i>Net Revenue</span>
+                            <span><i class="legend-dot" style="background:#B5530A;"></i>Freight Cost</span>
+                        </div>
+                    </div>
+                    <div id="svg-revenue-area"></div>
+                </div>
+
+                <!-- Chart 2: Payment Donut Chart (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Payment Value Distribution</div>
+                            <div class="chart-subtitle">Share of total GMV by payment method</div>
+                        </div>
+                    </div>
+                    <div id="svg-payment-donut"></div>
+                </div>
+            </div>
+
+            <div class="grid-row-3">
+                <!-- Chart 3: Top 10 Categories Horizontal Bar (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Top 10 Product Categories by Revenue</div>
+                            <div class="chart-subtitle">Highest performing segments (R$)</div>
+                        </div>
+                    </div>
+                    <div id="svg-categories-bar"></div>
+                </div>
+
+                <!-- Chart 4: Top 10 Sellers Column Chart (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Top 10 Sellers by Revenue & State</div>
+                            <div class="chart-subtitle">Leading merchant accounts (SP, BA, RJ)</div>
+                        </div>
+                    </div>
+                    <div id="svg-sellers-col"></div>
+                </div>
+
+                <!-- Chart 5: Review Score Distribution (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Customer Satisfaction Score</div>
+                            <div class="chart-subtitle">Order ratings (1 = Unhappy, 5 = Happy)</div>
+                        </div>
+                    </div>
+                    <div id="svg-reviews-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: OPERATIONS & DATA QUALITY -->
+        <div id="page2" class="page-section">
+            <div class="grid-row-equal">
+                <!-- Chart 6: Throughput Line Chart (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Order Throughput & Delay Volume</div>
+                            <div class="chart-subtitle">Processed orders per interval vs late order occurrences</div>
+                        </div>
+                        <div class="legend-inline">
+                            <span><i class="legend-dot" style="background:#0B7F72;"></i>Orders</span>
+                            <span><i class="legend-dot" style="background:#B5530A;"></i>Late Orders</span>
+                        </div>
+                    </div>
+                    <div id="svg-throughput-line"></div>
+                </div>
+
+                <!-- Chart 7: Kafka Topics Validation Bar Chart (Pure SVG) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Data Pipeline Validation by Kafka Topic</div>
+                            <div class="chart-subtitle">159,888 valid messages ingested (0 Quarantined)</div>
+                        </div>
+                        <div class="legend-inline">
+                            <span><i class="legend-dot" style="background:#0B7F72;"></i>Valid</span>
+                            <span><i class="legend-dot" style="background:#B5530A;"></i>Rejected (0)</span>
+                        </div>
+                    </div>
+                    <div id="svg-topics-bar"></div>
+                </div>
+            </div>
+
+            <div class="grid-row-equal">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Fulfillment SLA & Lead Time Breakdown</div>
+                            <div class="chart-subtitle">Sample audit of recent order delivery cycles</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Lead Time</th>
+                                <th>SLA Status</th>
+                                <th>Pipeline Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#c583699a</strong></td>
+                                <td>6 Days</td>
+                                <td><span class="badge badge-ontime">On Time</span></td>
+                                <td>Validated (0 Errors)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#7729bd24</strong></td>
+                                <td>7 Days</td>
+                                <td><span class="badge badge-ontime">On Time</span></td>
+                                <td>Validated (0 Errors)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#d7c2a15d</strong></td>
+                                <td>8 Days</td>
+                                <td><span class="badge badge-ontime">On Time</span></td>
+                                <td>Validated (0 Errors)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#3aeb5dc8</strong></td>
+                                <td>13 Days</td>
+                                <td><span class="badge badge-ontime">On Time</span></td>
+                                <td>Validated (0 Errors)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#3c4eb32c</strong></td>
+                                <td>14 Days</td>
+                                <td><span class="badge badge-ontime">On Time</span></td>
+                                <td>Validated (0 Errors)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#af3fae91</strong></td>
+                                <td>50 Days</td>
+                                <td><span class="badge badge-late">Late Delivery</span></td>
+                                <td>Flagged for Carrier Review</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Data Quality & Governance Summary</div>
+                            <div class="chart-subtitle">End-to-end schema enforcement & quarantine audit</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pipeline Metric</th>
+                                <th>Recorded Volume</th>
+                                <th>Threshold</th>
+                                <th>Health</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Total Messages Processed</td>
+                                <td><strong>159,888</strong></td>
+                                <td>100% Ingested</td>
+                                <td><span class="badge badge-ontime">Optimal</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rejected / Quarantined</td>
+                                <td><strong>0</strong></td>
+                                <td>&lt; 0.10%</td>
+                                <td><span class="badge badge-ontime">Clean</span></td>
+                            </tr>
+                            <tr>
+                                <td>Schema Rejection Rate</td>
+                                <td><strong>0.00%</strong></td>
+                                <td>0.00% Target</td>
+                                <td><span class="badge badge-ontime">Passed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Primary Topic (order_items)</td>
+                                <td><strong>~44,200 msgs</strong></td>
+                                <td>100% Valid</td>
+                                <td><span class="badge badge-ontime">Verified</span></td>
+                            </tr>
+                            <tr>
+                                <td>Secondary Topic (order_payments)</td>
+                                <td><strong>~41,500 msgs</strong></td>
+                                <td>100% Valid</td>
+                                <td><span class="badge badge-ontime">Verified</span></td>
+                            </tr>
+                            <tr>
+                                <td>Core Topics (orders & reviews)</td>
+                                <td><strong>~74,188 msgs</strong></td>
+                                <td>100% Valid</td>
+                                <td><span class="badge badge-ontime">Verified</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(pageId, btn) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        const tooltip = document.getElementById('svg-tooltip');
+        function showTip(evt, text) {
+            tooltip.style.opacity = 1;
+            tooltip.textContent = text;
+            tooltip.style.left = (evt.clientX + 12) + 'px';
+            tooltip.style.top = (evt.clientY - 24) + 'px';
+        }
+        function hideTip() {
+            tooltip.style.opacity = 0;
+        }
+
+        // 1. Render Pure SVG Area Chart (Revenue & Freight)
+        function renderAreaChart() {
+            const W = 680, H = 210, padL = 45, padR = 15, padT = 15, padB = 28;
+            const labels = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'];
+            const rev = [48, 41, 50, 48, 45, 38, 240, 418, 422, 390, 412, 420];
+            const frt = [55, 48, 58, 56, 52, 44, 280, 480, 488, 450, 475, 485];
+            const maxY = 500;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+
+            const getX = i => padL + (i / (labels.length - 1)) * plotW;
+            const getY = v => padT + plotH - (v / maxY) * plotH;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            svg += `<defs>
+                <linearGradient id="gradTeal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2DD4C0" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#2DD4C0" stop-opacity="0.03"/>
+                </linearGradient>
+                <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#B5530A" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#B5530A" stop-opacity="0.02"/>
+                </linearGradient>
+            </defs>`;
+
+            // Gridlines & Y-Axis
+            [0, 100, 200, 300, 400, 500].forEach(val => {
+                const y = getY(val);
+                svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEF1F8" stroke-width="1"/>`;
+                svg += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#5B6578">${val}k</text>`;
+            });
+
+            // Paths
+            const revPts = rev.map((v, i) => `${getX(i)},${getY(v)}`);
+            const frtPts = frt.map((v, i) => `${getX(i)},${getY(v)}`);
+
+            svg += `<polygon points="${padL},${padT+plotH} ${frtPts.join(' ')} ${W-padR},${padT+plotH}" fill="url(#gradAmber)"/>`;
+            svg += `<polyline points="${frtPts.join(' ')}" fill="none" stroke="#B5530A" stroke-width="2" stroke-linejoin="round"/>`;
+
+            svg += `<polygon points="${padL},${padT+plotH} ${revPts.join(' ')} ${W-padR},${padT+plotH}" fill="url(#gradTeal)"/>`;
+            svg += `<polyline points="${revPts.join(' ')}" fill="none" stroke="#0B7F72" stroke-width="2.5" stroke-linejoin="round"/>`;
+
+            // Data Points & X Labels
+            labels.forEach((lbl, i) => {
+                const x = getX(i);
+                svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5B6578">${lbl}</text>`;
+                svg += `<circle cx="${x}" cy="${getY(frt[i])}" r="3.5" fill="#B5530A" class="svg-bar" onmousemove="showTip(evt, 'Total + Freight (${lbl}): R$ ${frt[i]}k')" onmouseout="hideTip()"/>`;
+                svg += `<circle cx="${x}" cy="${getY(rev[i])}" r="3.5" fill="#0B7F72" class="svg-bar" onmousemove="showTip(evt, 'Net Revenue (${lbl}): R$ ${rev[i]}k')" onmouseout="hideTip()"/>`;
+            });
+
+            svg += `</svg>`;
+            document.getElementById('svg-revenue-area').innerHTML = svg;
+        }
+
+        // 2. Render Pure SVG Donut Chart (Payments)
+        function renderDonutChart() {
+            const W = 320, H = 210, cx = 105, cy = 105, r = 68;
+            const circ = 2 * Math.PI * r;
+            const items = [
+                { label: 'Credit Card', pct: 77.5, color: '#4B3FD1' },
+                { label: 'Boleto', pct: 19.4, color: '#0B7F72' },
+                { label: 'Voucher', pct: 2.51, color: '#2DD4C0' },
+                { label: 'Debit Card', pct: 0.59, color: '#B5530A' }
+            ];
+
+            let offset = 0;
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            items.forEach(item => {
+                const dash = (item.pct / 100) * circ;
+                svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${item.color}" stroke-width="24"
+                        stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}"
+                        transform="rotate(-90 ${cx} ${cy})" class="svg-bar"
+                        onmousemove="showTip(evt, '${item.label}: ${item.pct}%')" onmouseout="hideTip()"/>`;
+                offset += dash;
+            });
+
+            // Center Text
+            svg += `<text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1B34">R$ 4.29M</text>`;
+            svg += `<text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="9.5" fill="#5B6578">Total GMV</text>`;
+
+            // Right Side Legend
+            items.forEach((item, idx) => {
+                const ly = 52 + idx * 32;
+                svg += `<rect x="200" y="${ly - 9}" width="10" height="10" rx="2" fill="${item.color}"/>`;
+                svg += `<text x="216" y="${ly}" font-size="11" font-weight="600" fill="#0B1B34">${item.label}</text>`;
+                svg += `<text x="216" y="${ly + 13}" font-size="10" fill="#5B6578">${item.pct}% share</text>`;
+            });
+
+            svg += `</svg>`;
+            document.getElementById('svg-payment-donut').innerHTML = svg;
+        }
+
+        // 3. Render Pure SVG Horizontal Bar Chart (Top 10 Categories)
+        function renderCategoriesBar() {
+            const W = 360, H = 265, padL = 115, padR = 42, padT = 8, padB = 18;
+            const cats = [
+                { name: 'bed_bath_table', val: 345 },
+                { name: 'health_beauty', val: 338 },
+                { name: 'sports_leisure', val: 320 },
+                { name: 'watches_gifts', val: 312 },
+                { name: 'cool_stuff', val: 285 },
+                { name: 'computers_acc', val: 280 },
+                { name: 'furniture_decor', val: 240 },
+                { name: 'garden_tools', val: 190 },
+                { name: 'toys', val: 185 },
+                { name: 'auto', val: 168 }
+            ];
+            const maxVal = 360;
+            const plotW = W - padL - padR;
+            const rowH = (H - padT - padB) / cats.length;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            cats.forEach((c, i) => {
+                const y = padT + i * rowH;
+                const bw = (c.val / maxVal) * plotW;
+                svg += `<text x="${padL - 8}" y="${y + rowH * 0.65}" text-anchor="end" font-size="10" fill="#0B1B34">${c.name}</text>`;
+                svg += `<rect x="${padL}" y="${y + 3}" width="${bw}" height="${rowH - 7}" rx="3" fill="#2DD4C0" class="svg-bar"
+                        onmousemove="showTip(evt, '${c.name}: R$ ${c.val},000')" onmouseout="hideTip()"/>`;
+                svg += `<text x="${padL + bw + 5}" y="${y + rowH * 0.65}" font-size="9.5" font-weight="600" fill="#5B6578">${c.val}k</text>`;
+            });
+            svg += `</svg>`;
+            document.getElementById('svg-categories-bar').innerHTML = svg;
+        }
+
+        // 4. Render Pure SVG Column Chart (Top 10 Sellers)
+        function renderSellersCol() {
+            const W = 360, H = 265, padL = 36, padR = 10, padT = 18, padB = 58;
+            const sellers = [
+                { id: '7e93a43e·SP', val: 132 },
+                { id: '53243585·BA', val: 121 },
+                { id: '4a3ca931·SP', val: 92 },
+                { id: '7a67c85e·SP', val: 79 },
+                { id: '7c67e144·SP', val: 71 },
+                { id: '46dc3b2c·RJ', val: 68 },
+                { id: 'fa1c13f2·SP', val: 58 },
+                { id: '37be5a7c·SP', val: 52 },
+                { id: '4869f7a5·SP', val: 51 },
+                { id: 'cca3071e·SP', val: 48 }
+            ];
+            const maxVal = 140;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const colStep = plotW / sellers.length;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            [0, 50, 100].forEach(v => {
+                const y = padT + plotH - (v / maxVal) * plotH;
+                svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEF1F8" stroke-width="1"/>`;
+                svg += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#5B6578">${v}k</text>`;
+            });
+
+            sellers.forEach((s, i) => {
+                const x = padL + i * colStep + 4;
+                const bw = colStep - 8;
+                const bh = (s.val / maxVal) * plotH;
+                const y = padT + plotH - bh;
+                svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="#4B3FD1" class="svg-bar"
+                        onmousemove="showTip(evt, 'Seller ${s.id}: R$ ${s.val},000')" onmouseout="hideTip()"/>`;
+                svg += `<text x="${x + bw/2}" y="${padT + plotH + 10}" text-anchor="end" font-size="9" fill="#5B6578"
+                        transform="rotate(-40 ${x + bw/2} ${padT + plotH + 10})">${s.id}</text>`;
+            });
+            svg += `</svg>`;
+            document.getElementById('svg-sellers-col').innerHTML = svg;
+        }
+
+        // 5. Render Pure SVG Review Score Distribution
+        function renderReviewsBar() {
+            const W = 290, H = 265, padL = 36, padR = 10, padT = 20, padB = 34;
+            const reviews = [
+                { star: '1 ★', val: 2.8, color: '#B5530A' },
+                { star: '2 ★', val: 0.95, color: '#D9823B' },
+                { star: '3 ★', val: 2.4, color: '#E5B289' },
+                { star: '4 ★', val: 5.8, color: '#7FC9C0' },
+                { star: '5 ★', val: 17.1, color: '#0B7F72' }
+            ];
+            const maxVal = 19;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const step = plotW / reviews.length;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            [0, 5, 10, 15].forEach(v => {
+                const y = padT + plotH - (v / maxVal) * plotH;
+                svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEF1F8" stroke-width="1"/>`;
+                svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#5B6578">${v}k</text>`;
+            });
+
+            reviews.forEach((r, i) => {
+                const x = padL + i * step + 8;
+                const bw = step - 16;
+                const bh = (r.val / maxVal) * plotH;
+                const y = padT + plotH - bh;
+                svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${r.color}" class="svg-bar"
+                        onmousemove="showTip(evt, '${r.star}: ${(r.val*1000).toLocaleString()} reviews')" onmouseout="hideTip()"/>`;
+                svg += `<text x="${x + bw/2}" y="${y - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0B1B34">${r.val}k</text>`;
+                svg += `<text x="${x + bw/2}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="#5B6578">${r.star}</text>`;
+            });
+            svg += `</svg>`;
+            document.getElementById('svg-reviews-bar').innerHTML = svg;
+        }
+
+        // 6. Render Pure SVG Throughput Line Chart (Page 2)
+        function renderThroughputLine() {
+            const W = 520, H = 215, padL = 42, padR = 15, padT = 15, padB = 28;
+            const labels = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'];
+            const orders = [320, 315, 318, 322, 340, 260, 1750, 2860, 3000, 2810, 2960, 2850];
+            const late = [8, 7, 9, 8, 10, 6, 75, 140, 155, 80, 95, 110];
+            const maxY = 3200;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+
+            const getX = i => padL + (i / (labels.length - 1)) * plotW;
+            const getY = v => padT + plotH - (v / maxY) * plotH;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            [0, 1000, 2000, 3000].forEach(v => {
+                const y = getY(v);
+                svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEF1F8" stroke-width="1"/>`;
+                svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#5B6578">${v}</text>`;
+            });
+
+            const ordPts = orders.map((v, i) => `${getX(i)},${getY(v)}`).join(' ');
+            const latePts = late.map((v, i) => `${getX(i)},${getY(v)}`).join(' ');
+
+            svg += `<polyline points="${ordPts}" fill="none" stroke="#0B7F72" stroke-width="2.5" stroke-linejoin="round"/>`;
+            svg += `<polyline points="${latePts}" fill="none" stroke="#B5530A" stroke-width="2.5" stroke-linejoin="round"/>`;
+
+            labels.forEach((lbl, i) => {
+                const x = getX(i);
+                svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#5B6578">${lbl}</text>`;
+                svg += `<circle cx="${x}" cy="${getY(orders[i])}" r="3.5" fill="#0B7F72" class="svg-bar" onmousemove="showTip(evt, 'Orders (${lbl}): ${orders[i]}')" onmouseout="hideTip()"/>`;
+                svg += `<circle cx="${x}" cy="${getY(late[i])}" r="3.5" fill="#B5530A" class="svg-bar" onmousemove="showTip(evt, 'Late (${lbl}): ${late[i]}')" onmouseout="hideTip()"/>`;
+            });
+            svg += `</svg>`;
+            document.getElementById('svg-throughput-line').innerHTML = svg;
+        }
+
+        // 7. Render Pure SVG Kafka Topics Validation Bar Chart (Page 2)
+        function renderTopicsBar() {
+            const W = 520, H = 215, padL = 42, padR = 15, padT = 20, padB = 28;
+            const topics = [
+                { name: 'order_items', val: 44.2 },
+                { name: 'order_payments', val: 41.5 },
+                { name: 'order_reviews', val: 35.0 },
+                { name: 'orders', val: 39.2 }
+            ];
+            const maxVal = 48;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const step = plotW / topics.length;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="vector-chart">`;
+            [0, 10, 20, 30, 40].forEach(v => {
+                const y = padT + plotH - (v / maxVal) * plotH;
+                svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EEF1F8" stroke-width="1"/>`;
+                svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#5B6578">${v}k</text>`;
+            });
+
+            topics.forEach((t, i) => {
+                const x = padL + i * step + 24;
+                const bw = step - 48;
+                const bh = (t.val / maxVal) * plotH;
+                const y = padT + plotH - bh;
+                svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="#0B7F72" class="svg-bar"
+                        onmousemove="showTip(evt, '${t.name}: ${(t.val*1000).toLocaleString()} Valid Messages (0 Rejected)')" onmouseout="hideTip()"/>`;
+                svg += `<text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="#0B1B34">${t.val}k</text>`;
+                svg += `<text x="${x + bw/2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5B6578">${t.name}</text>`;
+            });
+            svg += `</svg>`;
+            document.getElementById('svg-topics-bar').innerHTML = svg;
+        }
+
+        // Initialize all Vector SVG Charts
+        renderAreaChart();
+        renderDonutChart();
+        renderCategoriesBar();
+        renderSellersCol();
+        renderReviewsBar();
+        renderThroughputLine();
+        renderTopicsBar();
+    </script>
+</body>
+</html>

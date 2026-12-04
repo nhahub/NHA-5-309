@@ -1,4 +1,4 @@
-"""Real-time supply-chain dashboard (Streamlit) - "Soft Botanical Intelligence" design.
+"""Real-time supply-chain dashboard (Streamlit) - "Supply Chain Platform Infographic" design.
 
     streamlit run dashboard/app.py          # reads SERVING_DB_PATH (default serving/serving.db)
 
@@ -93,7 +93,7 @@ def page_operations(con, k) -> None:
         show(C.orders_by_status(Q.orders_by_status(con)), "status")
     with b:
         show(C.late_by_state(Q.late_by_state(con)), "late", "Not enough delivered orders per state yet.")
-    section("Throughput", "Orders per minute of stream time; late orders in terracotta")
+    section("Throughput", "Orders per minute of stream time; late orders in amber")
     show(C.orders_timeline(Q.orders_timeline(con)), "otl")
     section("Live activity", "Most recent orders processed")
     recent = Q.recent_orders(con)
@@ -120,7 +120,7 @@ def page_customers(con, k) -> None:
         section("Payments", "Share of payment value by method")
         show(C.payment_mix(Q.payment_mix(con)), "pay")
     with b:
-        section("Reviews", "Terracotta = unhappy, sage = happy")
+        section("Reviews", "Amber = unhappy, teal = happy")
         show(C.review_distribution(Q.review_distribution(con)), "rev_dist")
 
 

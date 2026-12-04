@@ -31,3 +31,5 @@ producer_failed.jsonl
 __pycache__/
 *.pyc
 .pytest_cache/
+/project-clean.zip
+/dashboard/POWERBI Supplychain.pbix

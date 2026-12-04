@@ -15,32 +15,32 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 
 
 def test_exact_palette():
-    assert T.BASE_PALETTE == {"soft_white": "#FEFDF9", "sage": "#A7B9A2", "lavender": "#B9ACCA", "blue": "#8FAFC0",
-                              "sand": "#D8C8AA", "terracotta": "#C9826F", "charcoal": "#343B38"}
-    assert T.BG == "#F5F3ED"
+    assert T.BASE_PALETTE == {"white": "#FFFFFF", "teal": "#0B7F72", "indigo": "#4B3FD1", "aqua": "#2DD4C0", "amber": "#B5530A",
+                              "navy": "#0B1B34"}
+    assert T.BG == "#F4F5F9"
 
 
 def test_css_uses_only_palette_and_derived_tokens():
     """Every hex colour in the CSS must be a base colour or a tint/shade derived from the palette by theme.mix()."""
     allowed = {c.upper() for c in (*T.BASE_PALETTE.values(), T.BG, T.MUTED, T.LINE, T.GRID, T.SIDE_TEXT, T.SIDE_MUTED, T.SIDE_HOVER,
-                                    T.SIDE_CARD, *T.TINTS.values(), *T.DOTS.values())}
+                                    T.SIDE_CARD, T.SAND, *T.TINTS.values(), *T.DOTS.values())}
     used = {c.upper() for c in HEX.findall(T.css())}
     assert used <= allowed, used - allowed
-    assert {T.SAGE, T.TERRA, T.CARD, T.INK} <= used | {T.SAGE, T.TERRA, T.CARD, T.INK}
+    assert {T.TEAL, T.AMBER, T.CARD, T.INK, T.AQUA} <= used | {T.TEAL, T.AMBER, T.CARD, T.INK, T.AQUA}
 
 
 def test_every_derived_colour_is_a_blend_of_palette_colours():
     for v in (T.MUTED, T.LINE, T.GRID, T.SIDE_TEXT, T.SIDE_MUTED, T.SIDE_HOVER, T.SIDE_CARD, *T.TINTS.values(), *T.STATUS_COLORS.values(),
               *T.SCORE_COLORS.values(), *T.CATEGORICAL):
         assert HEX.fullmatch(v), v
-    # status colours: delivered = sage (positive), cancelled = terracotta (warning); categories never use terracotta
-    assert T.STATUS_COLORS["delivered"] == T.SAGE and T.STATUS_COLORS["canceled"] == T.TERRA
-    assert T.TERRA not in T.CATEGORICAL
+    # status colours: delivered = teal (positive), cancelled = amber (warning); categories never use amber
+    assert T.STATUS_COLORS["delivered"] == T.TEAL and T.STATUS_COLORS["canceled"] == T.AMBER
+    assert T.AMBER not in T.CATEGORICAL
 
 
 @pytest.mark.parametrize("fg,bg,minimum", [
     (T.INK, T.CARD, 4.5), (T.INK, T.BG, 4.5), (T.MUTED, T.CARD, 4.5), (T.MUTED, T.BG, 4.5),
-    (T.SIDE_TEXT, T.INK, 4.5), (T.SIDE_MUTED, T.INK, 4.5), (T.SIDE_MUTED, T.SIDE_CARD, 4.5), (T.INK, T.SAGE, 4.5),
+    (T.SIDE_TEXT, T.INK, 4.5), (T.SIDE_MUTED, T.INK, 4.5), (T.SIDE_MUTED, T.SIDE_CARD, 4.5), (T.INK, T.AQUA, 4.5),
     *[(T.INK, v, 4.5) for v in T.TINTS.values()]])
 def test_text_contrast_meets_wcag_aa(fg, bg, minimum):
     assert T.contrast(fg, bg) >= minimum, (fg, bg, T.contrast(fg, bg))
@@ -48,7 +48,7 @@ def test_text_contrast_meets_wcag_aa(fg, bg, minimum):
 
 def test_accent_colours_are_never_used_as_text_colour():
     css = T.css()
-    for accent in (T.SAGE, T.LAVENDER, T.BLUE, T.SAND, T.TERRA):
+    for accent in (T.TEAL, T.INDIGO, T.AQUA, T.SAND, T.AMBER):
         assert not re.search(r"(?<![-\w])color:\s*" + re.escape(accent), css, re.I), accent
 
 
@@ -130,7 +130,7 @@ def test_streamlit_config_is_generated_from_the_theme_and_valid():
     assert r.returncode == 0, r.stdout
     import tomllib
     cfg = tomllib.load(open(os.path.join(ROOT, ".streamlit", "config.toml"), "rb"))["theme"]
-    assert cfg["primaryColor"] == T.SAGE and cfg["textColor"] == T.INK and cfg["backgroundColor"] == T.BG
+    assert cfg["primaryColor"] == T.TEAL and cfg["textColor"] == T.INK and cfg["backgroundColor"] == T.BG
     assert cfg["sidebar"]["backgroundColor"] == T.INK
     import streamlit.config as c
     unknown = [k for k in cfg if k != "sidebar" and f"theme.{k}" not in c._config_options_template]
