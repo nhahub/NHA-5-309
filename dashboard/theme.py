@@ -1,12 +1,13 @@
-"""Visual identity: "Soft Botanical Intelligence".
+"""Visual identity: "Supply Chain Platform Infographic" (DEPI) - navy, teal and indigo on a cool off-white.
 
 One place for the palette, derived tints, the CSS injected into Streamlit and the Plotly styling, so every
 component (cards, badges, charts, feed) uses the same tokens.  Nothing here touches data or queries.
 
-Palette (the ONLY base colours).  Every other colour is a tint/shade *derived* from these by `mix()`:
-    Soft White #FEFDF9 (cards) · Sage #A7B9A2 (positive) · Dusty Lavender #B9ACCA (secondary) · Dusty Blue #8FAFC0 (info)
-    Warm Sand #D8C8AA (neutral) · Muted Terracotta #C9826F (warning) · Charcoal #343B38 (text / structure)
-Accent colours are used as FILLS only; text is always Charcoal (or a Charcoal tint) so contrast stays accessible.
+Palette (the ONLY base colours, sampled from Supply_Chain_Platform_Infographic.pdf).  Every other colour is a tint/shade
+*derived* from these by `mix()`:
+    White #FFFFFF (cards) | Navy #0B1B34 (text / sidebar) | Teal #0B7F72 (positive, Pipeline 1) | Indigo #4B3FD1 (secondary, Pipeline 2)
+    Aqua #2DD4C0 (highlight) | Amber #B5530A (warning)
+Accent colours are used as FILLS only; text is always Navy (or a Navy tint) so contrast stays accessible.
 """
 from __future__ import annotations
 
@@ -15,16 +16,14 @@ from string import Template
 from typing import Dict, Optional
 
 # ----------------------------------------------------------------------------------------------- palette
-CARD = "#FEFDF9"       # Soft White
-SAGE = "#A7B9A2"
-LAVENDER = "#B9ACCA"
-BLUE = "#8FAFC0"
-SAND = "#D8C8AA"
-TERRA = "#C9826F"
-INK = "#343B38"        # Charcoal
-BG = "#F5F3ED"         # warm off-white derived from Soft White
-BASE_PALETTE = {"soft_white": CARD, "sage": SAGE, "lavender": LAVENDER, "blue": BLUE, "sand": SAND,
-                "terracotta": TERRA, "charcoal": INK}
+CARD = "#FFFFFF"       # White
+TEAL = "#0B7F72"
+INDIGO = "#4B3FD1"
+AQUA = "#2DD4C0"
+AMBER = "#B5530A"
+INK = "#0B1B34"        # Navy
+BG = "#F4F5F9"         # cool off-white page background (infographic)
+BASE_PALETTE = {"white": CARD, "teal": TEAL, "indigo": INDIGO, "aqua": AQUA, "amber": AMBER, "navy": INK}
 
 
 def _rgb(h: str):
@@ -63,32 +62,33 @@ def contrast(a: str, b: str) -> float:
 
 
 # derived tokens
+SAND = mix(AMBER, CARD, 0.45)           # neutral / "waiting" fill (derived from amber)
 MUTED = mix(INK, CARD, 0.74)            # secondary text
-LINE = soft(SAND, 0.55)                 # soft borders
-GRID = soft(SAND, 0.38)                 # chart grid lines
+LINE = mix(INK, CARD, 0.10)             # soft borders
+GRID = mix(INK, CARD, 0.06)             # chart grid lines
 SIDE_TEXT = mix(CARD, INK, 0.90)        # sidebar labels
 SIDE_MUTED = mix(CARD, INK, 0.66)       # sidebar captions
 SIDE_HOVER = mix(CARD, INK, 0.10)       # sidebar hover surface
 SIDE_CARD = mix(CARD, INK, 0.07)
 
-TINTS = {"ok": soft(SAGE, 0.55), "info": soft(BLUE, 0.45), "wait": soft(SAND, 0.60), "warn": soft(TERRA, 0.38),
-         "error": soft(TERRA, 0.50)}
-DOTS = {"ok": deep(SAGE), "info": deep(BLUE), "wait": deep(SAND), "warn": deep(TERRA, 0.8), "error": deep(TERRA, 0.8)}
+TINTS = {"ok": soft(TEAL, 0.55), "info": soft(AQUA, 0.45), "wait": soft(SAND, 0.60), "warn": soft(AMBER, 0.38),
+         "error": soft(AMBER, 0.50)}
+DOTS = {"ok": deep(TEAL), "info": deep(AQUA), "wait": deep(SAND), "warn": deep(AMBER, 0.8), "error": deep(AMBER, 0.8)}
 
 # One status -> colour mapping used by charts, badges and the activity feed (consistent across all sections).
 STATUS_COLORS: Dict[str, str] = {
-    "delivered": SAGE, "shipped": BLUE, "processing": LAVENDER, "invoiced": soft(LAVENDER, 0.6),
-    "approved": SAND, "created": soft(SAND, 0.6), "canceled": TERRA, "unavailable": soft(TERRA, 0.65)}
+    "delivered": TEAL, "shipped": AQUA, "processing": INDIGO, "invoiced": soft(INDIGO, 0.6),
+    "approved": SAND, "created": soft(SAND, 0.6), "canceled": AMBER, "unavailable": soft(AMBER, 0.65)}
 STATUS_LABEL = {"delivered": "Delivered", "shipped": "Shipped", "processing": "Processing", "invoiced": "Invoiced",
                 "approved": "Approved", "created": "Created", "canceled": "Cancelled", "unavailable": "Unavailable"}
-CATEGORICAL = [BLUE, LAVENDER, SAGE, SAND, mix(INK, CARD, 0.45)]      # no terracotta: it is reserved for warnings
-SCORE_COLORS = {1: TERRA, 2: soft(TERRA, 0.65), 3: SAND, 4: soft(SAGE, 0.75), 5: SAGE}   # review score 1..5
+CATEGORICAL = [INDIGO, TEAL, AQUA, SAND, mix(INK, CARD, 0.45)]      # no terracotta: it is reserved for warnings
+SCORE_COLORS = {1: AMBER, 2: soft(AMBER, 0.65), 3: SAND, 4: soft(TEAL, 0.75), 5: TEAL}   # review score 1..5
 
 FONT = ('"Inter", "Segoe UI", "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif')
 
 # ----------------------------------------------------------------------------------------------- CSS
 _CSS = Template(r"""
-:root{--bg:$BG;--card:$CARD;--ink:$INK;--muted:$MUTED;--line:$LINE;--sage:$SAGE;--sand:$SAND;--terra:$TERRA;
+:root{--bg:$BG;--card:$CARD;--ink:$INK;--muted:$MUTED;--line:$LINE;--teal:$TEAL;--sand:$SAND;--amber:$AMBER;
       --r-lg:20px;--r-md:16px;--r-sm:12px;}
 html,body,.stApp{background:var(--bg);color:var(--ink);font-family:$FONT;}
 [data-testid="stHeader"]{background:transparent;}
@@ -96,7 +96,7 @@ html,body,.stApp{background:var(--bg);color:var(--ink);font-family:$FONT;}
 [data-testid="stMainBlockContainer"]{max-width:1240px;padding:1.6rem 2rem 3rem;}
 h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em;}
 
-/* ---------- sidebar (charcoal, rounded navigation) ---------- */
+/* ---------- sidebar (navy, rounded navigation) ---------- */
 [data-testid="stSidebar"]{background:var(--ink);border-radius:0 22px 22px 0;}
 [data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding:.6rem .7rem 1rem;}
 [data-testid="stSidebar"] *{color:$SIDE_TEXT;}
@@ -107,7 +107,7 @@ h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em;}
    background:transparent;padding:.6rem .85rem;font-weight:500;box-shadow:none;}
 [data-testid="stSidebar"] .stButton>button p{text-align:left;color:inherit;}
 [data-testid="stSidebar"] .stButton>button:hover{background:$SIDE_HOVER;}
-[data-testid="stSidebar"] .stButton>button[data-testid="stBaseButton-primary"]{background:var(--sage);color:var(--ink);font-weight:600;}
+[data-testid="stSidebar"] .stButton>button[data-testid="stBaseButton-primary"]{background:$AQUA;color:var(--ink);font-weight:600;}
 [data-testid="stSidebar"] .stButton>button[data-testid="stBaseButton-primary"] *{color:var(--ink);}
 .sb-foot{margin-top:1.4rem;padding:.8rem .9rem;border-radius:14px;background:$SIDE_CARD;font-size:.78rem;line-height:1.5;color:$SIDE_MUTED;}
 .sb-foot b{color:$SIDE_TEXT;font-weight:600;}
@@ -131,14 +131,14 @@ h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em;}
 
 /* ---------- KPI cards (native st.metric, restyled) ---------- */
 [data-testid="stMetric"]{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.15rem;
-   box-shadow:0 1px 2px rgba(52,59,56,.04);}
+   box-shadow:0 1px 2px rgba(11,27,52,.06);}
 [data-testid="stMetricLabel"] p{color:var(--muted);font-size:.84rem;font-weight:500;}
 [data-testid="stMetricValue"]{color:var(--ink);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25;}
 [data-testid="stMetricDelta"]{color:var(--muted) !important;font-size:.8rem;}
 [data-testid="stMetricDelta"] svg{display:none;}
-.st-key-kpi_ontime [data-testid="stMetric"]{border-left:5px solid var(--sage);}      /* positive */
-.st-key-kpi_late [data-testid="stMetric"]{border-left:5px solid var(--terra);}       /* warning  */
-.st-key-kpi_rejected [data-testid="stMetric"]{border-left:5px solid var(--terra);}
+.st-key-kpi_ontime [data-testid="stMetric"]{border-left:5px solid var(--teal);}      /* positive */
+.st-key-kpi_late [data-testid="stMetric"]{border-left:5px solid var(--amber);}       /* warning  */
+.st-key-kpi_rejected [data-testid="stMetric"]{border-left:5px solid var(--amber);}
 
 /* ---------- charts, tables, expanders, alerts ---------- */
 [data-testid="stPlotlyChart"]{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.35rem .45rem;overflow:hidden;}
@@ -153,7 +153,7 @@ h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em;}
 .feed-row{display:flex;align-items:center;gap:.8rem;padding:.7rem .85rem;border-radius:12px;}
 .feed-row+.feed-row{border-top:1px solid var(--line);border-radius:0 0 12px 12px;}
 .dot{width:.65rem;height:.65rem;border-radius:50%;flex:none;display:inline-block;}
-.dot.ring{background:transparent !important;border:2px solid var(--terra);}
+.dot.ring{background:transparent !important;border:2px solid var(--amber);}
 .feed-main{flex:1;min-width:0;}
 .feed-title{font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .feed-sub{color:var(--muted);font-size:.82rem;}
@@ -181,7 +181,7 @@ h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em;}
 
 
 def css() -> str:
-    t = dict(BG=BG, CARD=CARD, INK=INK, MUTED=MUTED, LINE=LINE, SAGE=SAGE, SAND=SAND, TERRA=TERRA, FONT=FONT,
+    t = dict(BG=BG, CARD=CARD, INK=INK, MUTED=MUTED, LINE=LINE, TEAL=TEAL, AQUA=AQUA, SAND=SAND, AMBER=AMBER, FONT=FONT,
              SIDE_TEXT=SIDE_TEXT, SIDE_MUTED=SIDE_MUTED, SIDE_HOVER=SIDE_HOVER, SIDE_CARD=SIDE_CARD)
     for k in TINTS:
         t["T_" + k.upper()] = TINTS[k]
@@ -199,7 +199,7 @@ def esc(v) -> str:
 
 
 BRAND_MARK = (f'<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
-              f'<rect width="32" height="32" rx="10" fill="{SAGE}"/>'
+              f'<rect width="32" height="32" rx="10" fill="{AQUA}"/>'
               f'<path d="M8 23c0-9 5-14 16-14 0 10-5 15-14 15" fill="{CARD}"/>'
               f'<path d="M9 23c3-5 6-8 11-11" stroke="{INK}" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>')
 
@@ -319,7 +319,7 @@ def streamlit_config() -> str:
     return f"""# GENERATED by `python scripts/gen_dashboard_theme.py` from dashboard/theme.py - do not edit by hand.
 [theme]
 base = "light"
-primaryColor = {q(SAGE)}
+primaryColor = {q(TEAL)}
 backgroundColor = {q(BG)}
 secondaryBackgroundColor = {q(CARD)}
 textColor = {q(INK)}
@@ -330,23 +330,23 @@ showWidgetBorder = false
 showSidebarBorder = false
 font = "sans-serif"
 chartCategoricalColors = {cat}
-blueColor = {q(BLUE)}
+blueColor = {q(AQUA)}
 blueBackgroundColor = {q(TINTS['info'])}
 blueTextColor = {q(INK)}
-greenColor = {q(SAGE)}
+greenColor = {q(TEAL)}
 greenBackgroundColor = {q(TINTS['ok'])}
 greenTextColor = {q(INK)}
-redColor = {q(TERRA)}
+redColor = {q(AMBER)}
 redBackgroundColor = {q(TINTS['error'])}
 redTextColor = {q(INK)}
 yellowColor = {q(SAND)}
 yellowBackgroundColor = {q(TINTS['wait'])}
 yellowTextColor = {q(INK)}
-orangeColor = {q(TERRA)}
+orangeColor = {q(AMBER)}
 orangeBackgroundColor = {q(TINTS['warn'])}
 orangeTextColor = {q(INK)}
-violetColor = {q(LAVENDER)}
-violetBackgroundColor = {q(soft(LAVENDER, 0.45))}
+violetColor = {q(INDIGO)}
+violetBackgroundColor = {q(soft(INDIGO, 0.45))}
 violetTextColor = {q(INK)}
 grayColor = {q(MUTED)}
 grayBackgroundColor = {q(LINE)}
@@ -356,6 +356,6 @@ grayTextColor = {q(INK)}
 backgroundColor = {q(INK)}
 secondaryBackgroundColor = {q(SIDE_CARD)}
 textColor = {q(SIDE_TEXT)}
-primaryColor = {q(SAGE)}
+primaryColor = {q(AQUA)}
 borderColor = {q(SIDE_HOVER)}
 """

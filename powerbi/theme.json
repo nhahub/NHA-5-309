@@ -1,16 +1,40 @@
 {
-  "name": "Supply Chain",
-  "dataColors": ["#1F6FEB", "#F78166", "#2DA44E", "#BF8700", "#8250DF", "#0A7EA4", "#CF222E", "#57606A"],
+  "name": "Supply Chain Infographic",
+  "dataColors": ["#4B3FD1", "#0B7F72", "#2DD4C0", "#B5530A", "#0B1B34", "#8A92A3", "#A39BE8", "#7FC9C0"],
   "background": "#FFFFFF",
-  "foreground": "#24292F",
-  "tableAccent": "#1F6FEB",
-  "good": "#2DA44E",
-  "neutral": "#BF8700",
-  "bad": "#CF222E",
+  "foreground": "#0B1B34",
+  "tableAccent": "#0B7F72",
+  "good": "#0B7F72",
+  "neutral": "#B5530A",
+  "bad": "#B5530A",
+  "maximum": "#0B7F72",
+  "center": "#2DD4C0",
+  "minimum": "#EEEDFB",
   "textClasses": {
-    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#24292F"},
-    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#57606A"},
-    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F6FEB"}
+    "title":   {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0B1B34"},
+    "label":   {"fontFace": "Segoe UI", "fontSize": 10, "color": "#5B6578"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0B7F72"},
+    "header":  {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B1B34"}
   },
-  "visualStyles": {"*": {"*": {"title": [{"show": true}], "border": [{"show": false}]}}}
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title":  [{"show": true, "fontColor": {"solid": {"color": "#0B1B34"}}, "fontSize": 13}],
+        "border": [{"show": true, "color": {"solid": {"color": "#EEF1F8"}}, "radius": 14}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "dropShadow": [{"show": false}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#F4F5F9"}}, "transparency": 0}]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{"color": {"solid": {"color": "#0B7F72"}}, "fontSize": 28}],
+        "categoryLabels": [{"color": {"solid": {"color": "#5B6578"}}, "fontSize": 11}]
+      }
+    }
+  }
 }
